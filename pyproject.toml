@@ -12,6 +12,8 @@ dependencies = [
     "plotly>=5.0",
     "jinja2>=3.0",
     "kaleido>=0.2",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]
@@ -21,6 +23,7 @@ dev = [
     "ruff>=0.4",
     "mypy>=1.10",
     "pandas-stubs>=2.0",
+    "types-requests>=2.31",
 ]
 pdf = [
     "cairosvg>=2.7",
@@ -70,6 +73,7 @@ files = [
     "src/dwr_report/pipeline/diff.py",
     "src/dwr_report/pipeline/generate_report.py",
     "src/dwr_report/ingest/loader.py",
+    "src/dwr_report/ingest/sharepoint.py",
     "src/dwr_report/ingest/taxonomy.py",
     "src/dwr_report/charts/treemaps.py",
     "src/dwr_report/charts/networks.py",
