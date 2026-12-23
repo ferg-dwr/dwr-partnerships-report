@@ -211,6 +211,22 @@ fine-grained tokens need `Contents: Read and write` on this repository only.
 
 ---
 
+### Live data from Microsoft Lists
+
+Copy `.env.example` to `.env`, fill in the Microsoft Lists settings, then:
+
+```bash
+python -m dwr_report.ingest.sharepoint check     # test access, prints no row data
+python -m dwr_report.ingest.history sync         # update data/private/history.db
+python -m dwr_report.ingest.history summary      # row, version and edit counts
+```
+
+`history.db` keeps every version of every row, including deleted rows, beyond
+what Microsoft Lists retains. Like `inventory.csv`, everything in `data/private/`
+contains names and contact details and must never be committed.
+
+---
+
 ## 8. Development workflow
 
 ```bash

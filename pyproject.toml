@@ -72,6 +72,7 @@ ignore_missing_imports = true   # Plotly/Jinja2 stubs are incomplete
 files = [
     "src/dwr_report/pipeline/diff.py",
     "src/dwr_report/pipeline/generate_report.py",
+    "src/dwr_report/ingest/history.py",
     "src/dwr_report/ingest/loader.py",
     "src/dwr_report/ingest/sharepoint.py",
     "src/dwr_report/ingest/taxonomy.py",
