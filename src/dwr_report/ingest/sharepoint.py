@@ -145,6 +145,17 @@ class SharePointList:
         item = quote(str(item_id), safe="")
         return list(self.pages(f"{self.list_url()}/items/{item}/versions?$expand=fields"))
 
+    def person_name(self, person_id: str) -> str | None:
+        """Display name for a person-column ID, or None if it can't be read."""
+        site = self.list_url().rsplit("/lists/", 1)[0]
+        person = quote(str(person_id), safe="")
+        url = f"{site}/lists/User%20Information%20List/items/{person}?$expand=fields($select=Title)"
+        try:
+            name = self.get(url).get("fields", {}).get("Title")
+        except SharePointError:
+            return None
+        return str(name) if name else None
+
 
 def _json(response: requests.Response) -> dict[str, Any]:
     try:

@@ -219,6 +219,7 @@ Copy `.env.example` to `.env`, fill in the Microsoft Lists settings, then:
 python -m dwr_report.ingest.sharepoint check     # test access, prints no row data
 python -m dwr_report.ingest.history sync         # update data/private/history.db
 python -m dwr_report.ingest.history summary      # row, version and edit counts
+python -m dwr_report.pipeline.live --pdf         # sync, then build reports/ from live data
 ```
 
 `history.db` keeps every version of every row, including deleted rows, beyond
