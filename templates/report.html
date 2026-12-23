@@ -110,7 +110,7 @@
       color: white;
       border-bottom: 3px solid var(--gold);
     }
-    .header-nav .nav-upload, .header-nav .nav-export {
+    .header-nav .nav-export {
       background: rgba(200,150,12,0.85);
       color: rgba(255,255,255,0.9);
       border-right: none;
@@ -119,7 +119,7 @@
       letter-spacing: 0.05em;
       font-size: 0.78rem;
     }
-    .header-nav .nav-upload:hover, .header-nav .nav-export:hover {
+    .header-nav .nav-export:hover {
       background: rgba(242,190,42,0.9);
       color: white;
     }
@@ -264,7 +264,6 @@
         <a href="#treemap-coverage">Science Coverage Gaps</a>
         {% if profile != "external" %}<a href="#network-tripartite">Organizational Network</a>{% endif %}
         {% if profile != "external" %}<a href="#network-bipartite">Division &amp; Partner Network</a>{% endif %}
-        {% if profile != "external" %}<a href="upload-ui/" class="nav-upload">⬆ Upload Data</a>{% endif %}
         {% if profile == "external" and pdf_available %}<a href="report.pdf" class="nav-export" download>⬇ Export Report</a>{% endif %}
       </nav>
     </div>
@@ -399,7 +398,7 @@
 
   <script>
     var tocItems    = document.querySelectorAll('.toc-item');
-    var headerLinks = document.querySelectorAll('.header-nav a:not(.nav-upload):not(.nav-export)');
+    var headerLinks = document.querySelectorAll('.header-nav a:not(.nav-export)');
     var floatingToc = document.getElementById('floating-toc');
     var headerNav   = document.getElementById('header-nav');
     var sections    = ['treemap-coverage', 'network-tripartite', 'network-bipartite']

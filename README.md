@@ -3,7 +3,7 @@
 [![CI](https://github.com/ferg-dwr/dwr-partnerships-report/actions/workflows/ci.yml/badge.svg)](https://github.com/ferg-dwr/dwr-partnerships-report/actions/workflows/ci.yml)
 [![Report](https://github.com/ferg-dwr/dwr-partnerships-report/actions/workflows/generate-report.yml/badge.svg)](https://github.com/ferg-dwr/dwr-partnerships-report/actions/workflows/generate-report.yml)
 
-Automated report pipeline for DWR Science & Technology Partnership data exported from Microsoft Lists. Upload a CSV → GitHub Actions diffs the data, flags anomalies, and publishes an updated interactive report to GitHub Pages plus a supplemental PDF.
+Automated report pipeline for the DWR Science & Technology Partnerships inventory in Microsoft Lists. It syncs the list, keeps a permanent history of every row, and builds an interactive report plus a supplemental PDF. GitHub Pages shows a public version built from sample data.
 
 **[View the live report →](https://ferg-dwr.github.io/dwr-partnerships-report/)**
 
@@ -11,23 +11,24 @@ Automated report pipeline for DWR Science & Technology Partnership data exported
 
 ## How it works
 
+**Real data (local, never published):**
+
 ```
-User exports CSV from Microsoft Lists
+Microsoft Lists
+        ↓  python -m dwr_report.pipeline.live
+data/private/history.db (every version of every row)
         ↓
-Drag & drop into Upload UI (GitHub Pages)
-        ↓
-GitHub Contents API commits to data/latest.csv
-        ↓
-GitHub Actions triggers automatically on push to main
-    ├── Diffs new CSV against previous commit
-    ├── Runs ID watchdog (orphan + collision detection)
-    ├── Creates GitHub Issue changelog with diff summary
-    ├── Generates interactive HTML report
-    │     ├── Science Field Coverage (custom SVG treemap)
-    │     ├── Science Field ↔ Staff ↔ Division (vis.js network)
-    │     └── Division ↔ Partner Organization (vis.js network)
-    ├── Exports a 3-page supplemental PDF
-    └── Publishes to GitHub Pages via Pages artifact
+reports/ (external report, internal report, networks, PDF)
+```
+
+**Public demo (GitHub Actions, sample data only):**
+
+```
+Push to main
+    ├── Diffs data/latest.csv against the previous commit, runs the ID watchdog
+    ├── Creates a GitHub Issue changelog
+    ├── Builds the report from the sample CSV
+    └── Publishes only index.html, treemap_coverage.html and report.pdf to Pages
 ```
 
 The workflow triggers on changes to `data/**`, `templates/**`, or `src/dwr_report/**` — no manual trigger commits needed.
@@ -47,16 +48,13 @@ A single initiative tagged with four science fields contributes four field tags,
 
 ---
 
-## For users: uploading new data
+## Updating with real data
 
-1. Export your partnerships list from Microsoft Lists as a CSV
-2. Go to **[Upload UI →](https://ferg-dwr.github.io/dwr-partnerships-report/upload-ui/)**
-3. Drag and drop your CSV, enter your GitHub PAT, and click Upload
-4. Check the **[Actions tab](https://github.com/ferg-dwr/dwr-partnerships-report/actions)** — report regenerates in ~2 minutes
-5. View the updated report at **[ferg-dwr.github.io/dwr-partnerships-report](https://ferg-dwr.github.io/dwr-partnerships-report/)**
-6. A GitHub Issue is automatically created summarising new, removed, and updated partnerships
+1. Set up the Microsoft Lists connection: see [SETUP.md](SETUP.md)
+2. Run `python -m dwr_report.pipeline.live --pdf`
+3. Open `reports/index.html` or `reports/internal_report.html`
 
-> Your token is never stored. It is used once to commit the CSV via the GitHub API and then discarded. The upload UI is served from GitHub Pages and has no authentication of its own; this flow is interim, pending migration to Posit hosting with a DWR-scoped auth boundary.
+> **Never commit the real inventory.** This repository, its issues and its Pages site are public, and the inventory contains partner contacts and named DWR staff. `data/latest.csv` must only ever hold sample data.
 
 ---
 
@@ -148,9 +146,6 @@ dwr-partnerships-report/
 │   ├── test_diff.py
 │   ├── test_loader.py
 │   └── test_taxonomy.py
-│
-├── upload-ui/
-│   └── index.html                  # Drag-and-drop CSV uploader (GitHub Contents API)
 │
 ├── pyproject.toml                  # ruff · mypy · pytest · setuptools
 └── SETUP.md                        # First-time configuration guide

@@ -5,7 +5,7 @@ on:
     branches:
       - main                            # Only publish reports from main
     paths:
-      - "data/**"                       # CSV upload OR taxonomy/node-label edits
+      - "data/**"                       # Sample CSV or taxonomy edits
       - "templates/**"                  # Network/report template changes
       - "src/dwr_report/**"             # Pipeline or chart code changes
 
@@ -102,42 +102,19 @@ jobs:
             --repo ${{ github.repository }} \
             --sha ${{ github.sha }}
 
-      - name: Copy upload UI into Pages artifact
-        # `cp -r` on an empty directory succeeds silently, so verify the file is
-        # actually there rather than shipping a nav link that 404s.
+      # Pages on a public repo has no authentication, so publish only files that
+      # are safe for anyone to read. The internal report and both network pages
+      # name DWR staff and must never be added here. Do not ship them as Actions
+      # artifacts either: on a public repo, any GitHub user can download those.
+      - name: Select public files
         run: |
-          test -f upload-ui/index.html \
-            || { echo "::error::upload-ui/index.html is missing"; exit 1; }
-          cp -r upload-ui reports/upload-ui
-
-      # ---------------------------------------------------------------------
-      # DECISION PENDING — internal report is currently world-readable.
-      #
-      # The upload step below publishes everything under reports/, and Pages on
-      # a public repo has no authentication. That means internal_report.html is
-      # live at a public URL: unlisted, but not protected.
-      #
-      # Uncommenting these two steps pulls it out of the Pages artifact and
-      # ships it as an Actions artifact instead (repo-collaborators only).
-      # Left commented because removing a URL people may already be using is
-      # your call, not a silent change — see M5 in PRE-PUSH-MILESTONES.md.
-      # ---------------------------------------------------------------------
-      # - name: Withhold internal report from Pages
-      #   run: |
-      #     mkdir -p private
-      #     mv reports/internal_report.html private/
-      #
-      # - name: Upload internal report as a private artifact
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     name: internal-report
-      #     path: private/
-      #     retention-days: 30
+          mkdir public
+          cp reports/index.html reports/treemap_coverage.html reports/report.pdf public/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: reports/
+          path: public/
 
   deploy-pages:
     needs: generate-report

@@ -100,6 +100,9 @@ def test_build_offline_reports_changes(db_path, tmp_path):
     build(db_path, out, days=36500, offline=True, work_dir=tmp_path)
     internal = (out.parent / "internal_report.html").read_text(encoding="utf-8")
     assert "What changed since" in internal and "+2 new" in internal
+    # These two are published on GitHub Pages, so they must not name staff.
+    for name in ("index.html", "treemap_coverage.html"):
+        assert "Rivera" not in (out.parent / name).read_text(encoding="utf-8")
 
 
 def test_offline_with_no_history_fails_clearly(tmp_path, capsys):

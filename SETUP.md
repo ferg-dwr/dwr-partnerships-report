@@ -1,9 +1,7 @@
 # Setup
 
-First-time configuration for `dwr-partnerships-report`. If you only want to
-upload a CSV and get a new report, you don't need any of this — see the upload
-steps in [README.md](README.md). This guide is for getting a development
-environment running, or standing the pipeline up in a new repository.
+First-time configuration for `dwr-partnerships-report`. This guide is for getting
+a development environment running, or standing the pipeline up in a new repository.
 
 ---
 
@@ -123,7 +121,7 @@ This writes three things into `reports/`:
 
 | File | Contents |
 |---|---|
-| `index.html` | External report — published to GitHub Pages |
+| `index.html` | External report — published to GitHub Pages, with its treemap and PDF |
 | `internal_report.html` | Internal report — adds the staff network and diff banner |
 | `report.pdf` | 3-page supplemental report (intro, dashboard, science treemap) |
 
@@ -195,23 +193,7 @@ touch reports/.gitkeep && git add reports/.gitkeep
 
 ---
 
-## 7. Personal access token for the upload UI
-
-The upload UI commits `data/latest.csv` through the GitHub Contents API using a
-token you paste at upload time. It is never stored — it is used for the single
-request and discarded.
-
-Create one at Settings → Developer settings → Personal access tokens, with
-**write access to repository contents**. Classic tokens need the `repo` scope;
-fine-grained tokens need `Contents: Read and write` on this repository only.
-
-> The upload UI is served from GitHub Pages, which has no authentication on a
-> public repository. This flow is interim, pending migration to Posit hosting
-> with a DWR-scoped auth boundary.
-
----
-
-### Live data from Microsoft Lists
+## 7. Live data from Microsoft Lists
 
 Copy `.env.example` to `.env`, fill in the Microsoft Lists settings, then:
 
