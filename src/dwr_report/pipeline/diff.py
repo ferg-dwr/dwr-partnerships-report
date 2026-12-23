@@ -223,21 +223,9 @@ def diff_csvs(old_path: Path | str, new_path: Path | str) -> DiffResult:
     return result
 
 
-if __name__ == "__main__":
-    import json
-    import sys
-
-    if len(sys.argv) != 4:
-        print("Usage: python diff.py <old_csv> <new_csv> <output_json>")
-        sys.exit(1)
-
-    old_csv, new_csv, output_json = sys.argv[1], sys.argv[2], sys.argv[3]
-    result = diff_csvs(old_csv, new_csv)
-
-    print(result.summary())
-
-    # Write machine-readable output for the report generator
-    out = {
+def to_dict(result: DiffResult) -> dict[str, Any]:
+    """Machine-readable form of a diff, as consumed by the report generator."""
+    return {
         "new_ids": result.new_ids,
         "removed_ids": result.removed_ids,
         "changed_rows": [
@@ -252,6 +240,23 @@ if __name__ == "__main__":
         ],
         "warnings": [{"kind": w.kind, "id": w.id_, "message": w.message} for w in result.warnings],
     }
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+
+    if len(sys.argv) != 4:
+        print("Usage: python diff.py <old_csv> <new_csv> <output_json>")
+        sys.exit(1)
+
+    old_csv, new_csv, output_json = sys.argv[1], sys.argv[2], sys.argv[3]
+    result = diff_csvs(old_csv, new_csv)
+
+    print(result.summary())
+
+    # Write machine-readable output for the report generator
+    out = to_dict(result)
     output_path = Path(output_json)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(out, indent=2))

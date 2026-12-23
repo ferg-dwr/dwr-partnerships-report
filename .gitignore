@@ -54,6 +54,11 @@ data/previous.csv
 # DWR staff. Kept local for testing; latest.csv is the safe pipeline input.
 data/inventory.csv
 
+# Raw Microsoft Lists backups — same sensitivity as inventory.csv
+data/private/
+
 # Generated reports — committed only by GitHub Actions
 reports/*
 !reports/.gitkeep
+# Local credentials — never commit
+/secrets

@@ -126,7 +126,7 @@ def _diff_banner(diff_path: Path) -> str:
 
     return f"""
     <div class="diff-summary">
-      <h2>What changed in this upload</h2>
+      <h2>{diff.get("title", "What changed in this upload")}</h2>
       <div class="diff-stats">
         <span class="stat stat--new">+{new_count} new</span>
         <span class="stat stat--removed">-{removed_count} removed</span>
@@ -295,7 +295,7 @@ def generate(
     summary_html = summary_dashboard(data)
 
     # External report -> output_path (index.html): summary + treemap + bipartite.
-    # No staff/POC network, diff banner, or upload UI.
+    # No staff/POC network or diff banner.
     external_html = _assemble_html(
         diff_banner,
         charts,
@@ -309,7 +309,7 @@ def generate(
     output_path.write_text(external_html, encoding="utf-8")
     print(f"External report written to '{output_path}'")
 
-    # Internal report -> internal_report.html: full report (tripartite, diff, upload).
+    # Internal report -> internal_report.html: full report (tripartite, diff).
     internal_html = _assemble_html(
         diff_banner,
         charts,
